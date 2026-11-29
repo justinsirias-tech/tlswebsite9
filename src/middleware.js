@@ -23,8 +23,13 @@ export default function middleware(request) {
     return NextResponse.redirect(cleanUrl);
   }
 
-  // If path is /partner, /admin, or /api, do not run intl middleware
-  if (pathname.startsWith('/partner') || pathname.startsWith('/admin') || pathname.startsWith('/api')) {
+  // If path is /partner, /admin, /tlsmgt, or /api, do not run intl middleware
+  if (
+    pathname.startsWith('/partner') ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/tlsmgt') ||
+    pathname.startsWith('/api')
+  ) {
     return NextResponse.next();
   }
 
@@ -32,7 +37,7 @@ export default function middleware(request) {
 }
 
 export const config = {
-  // Match only internationalized pathnames, excluding api, admin, partner, _next, _vercel
-  matcher: ['/', '/(en|th|cn)/:path*', '/((?!api|admin|partner|_next|_vercel|.*\\..*).*)']
+  // Match only internationalized pathnames, excluding api, admin, partner, tlsmgt, _next, _vercel
+  matcher: ['/', '/(en|th|cn)/:path*', '/((?!api|admin|partner|tlsmgt|_next|_vercel|.*\\..*).*)']
 };
 

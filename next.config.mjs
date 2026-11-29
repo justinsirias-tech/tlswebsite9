@@ -37,6 +37,18 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/tlsmgt',
+        destination: 'https://tlsmgt-portal-1042084733256.asia-southeast1.run.app/tlsmgt',
+      },
+      {
+        source: '/tlsmgt/:path*',
+        destination: 'https://tlsmgt-portal-1042084733256.asia-southeast1.run.app/tlsmgt/:path*',
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);
