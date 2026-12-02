@@ -1242,12 +1242,12 @@ Notes: ${specialInst}`.trim();
                     <input 
                       type="radio" 
                       name="expressService" 
-                      value="Express 50: Deliver Same Day Before 19:00 (Pickup before 12:00)" 
+                      value="Express 50: Deliver Same Day Before 19:30 (Pickup before 12:00)" 
                       disabled={expressEligibility.exp50SameDay.disabled}
-                      checked={expressService === "Express 50: Deliver Same Day Before 19:00 (Pickup before 12:00)" || expressService === "Express 50: Deliver Same Day Before at 18:00 (Pickup before 12:00)" || expressService === "Express 50: Same Day before 18:00" || expressService === "Express 50: Same Day before 19:00"}
+                      checked={expressService === "Express 50: Deliver Same Day Before 19:30 (Pickup before 12:00)" || expressService === "Express 50: Same Day before 19:30" || expressService === "Express 50: Deliver Same Day Before 19:00 (Pickup before 12:00)" || expressService === "Express 50: Deliver Same Day Before at 18:00 (Pickup before 12:00)" || expressService === "Express 50: Same Day before 18:00" || expressService === "Express 50: Same Day before 19:00"}
                       onChange={() => {
                         if (expressEligibility.exp50SameDay.disabled) return;
-                        setExpressService("Express 50: Deliver Same Day Before 19:00 (Pickup before 12:00)");
+                        setExpressService("Express 50: Deliver Same Day Before 19:30 (Pickup before 12:00)");
                         if (!pickupTime) setPickupTime("10:30 - 13:00");
                         setExpressNotice("");
                       }}
@@ -1297,12 +1297,12 @@ Notes: ${specialInst}`.trim();
                     <input 
                       type="radio" 
                       name="expressService" 
-                      value="Express 100: Deliver Same Day Before 19:00 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)" 
+                      value="Express 100: Deliver Same Day Before 19:30 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)" 
                       disabled={expressEligibility.exp100SameDay.disabled}
-                      checked={expressService === "Express 100: Deliver Same Day Before 19:00 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)" || expressService === "Express 100: Same Day before 19:00"}
+                      checked={expressService === "Express 100: Deliver Same Day Before 19:30 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)" || expressService === "Express 100: Same Day before 19:30" || expressService === "Express 100: Deliver Same Day Before 19:00 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)" || expressService === "Express 100: Same Day before 19:00"}
                       onChange={() => {
                         if (expressEligibility.exp100SameDay.disabled) return;
-                        setExpressService("Express 100: Deliver Same Day Before 19:00 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)");
+                        setExpressService("Express 100: Deliver Same Day Before 19:30 (+100% Surcharge Pickup anytime before 15:00-Subject to availability)");
                         setExpressNotice("");
                       }}
                     />
