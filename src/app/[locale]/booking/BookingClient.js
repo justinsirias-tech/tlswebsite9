@@ -167,7 +167,7 @@ export default function BookingClient() {
   });
   const [pickupTime, setPickupTime] = useState("");
   const [pickupMethod, setPickupMethod] = useState("");
-  const [expressService, setExpressService] = useState("Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)");
+  const [expressService, setExpressService] = useState("Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)");
   const [expressNotice, setExpressNotice] = useState("");
 
   useEffect(() => {
@@ -306,7 +306,7 @@ export default function BookingClient() {
     const isExp50Next = expressService.includes("Express 50: Deliver (Next Day)");
 
     if (isExp50Same && expressEligibility.exp50SameDay.disabled) {
-      setExpressService("Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)");
+      setExpressService("Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)");
       setExpressNotice(
         locale === "th"
           ? `ระบบได้ปรับตัวเลือกเป็น "บริการมาตรฐาน (ส่งวันถัดไป)" เนื่องจาก Express 50 (ส่งวันเดียวกัน) ${expressEligibility.exp50SameDay.reason}`
@@ -315,7 +315,7 @@ export default function BookingClient() {
           : `"Express 50: Same Day" was automatically switched to Standard Next Day — ${expressEligibility.exp50SameDay.reason}.`
       );
     } else if (isExp100Same && expressEligibility.exp100SameDay.disabled) {
-      setExpressService("Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)");
+      setExpressService("Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)");
       setExpressNotice(
         locale === "th"
           ? `ระบบได้ปรับตัวเลือกเป็น "บริการมาตรฐาน (ส่งวันถัดไป)" เนื่องจาก Express 100 (ส่งวันเดียวกัน) ${expressEligibility.exp100SameDay.reason}`
@@ -324,7 +324,7 @@ export default function BookingClient() {
           : `"Express 100: Same Day" was automatically switched to Standard Next Day — ${expressEligibility.exp100SameDay.reason}.`
       );
     } else if (isExp50Next && expressEligibility.exp50NextDay.disabled) {
-      setExpressService("Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)");
+      setExpressService("Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)");
       setExpressNotice(
         locale === "th"
           ? `ระบบได้ปรับตัวเลือกเป็น "บริการมาตรฐาน (ส่งวันถัดไป)" เนื่องจาก Express 50 (ส่งวันถัดไป 12:00 น.) ${expressEligibility.exp50NextDay.reason}`
@@ -1222,10 +1222,10 @@ Notes: ${specialInst}`.trim();
                     <input 
                       type="radio" 
                       name="expressService" 
-                      value="Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)" 
-                      checked={expressService === "Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)" || expressService === "Standard: Next Day Deliver Any Time Before 18:00 (No Fix Time)" || expressService === "Regular: Next Day Deliver Any Time Before 18:00 (No Fix Time)" || expressService === "Regular: Next Day" || expressService === "Standard: Next Day"}
+                      value="Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)" 
+                      checked={expressService === "Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)" || expressService === "Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)" || expressService === "Standard: Next Day Deliver Any Time Before 18:00 (No Fix Time)" || expressService === "Regular: Next Day Deliver Any Time Before 18:00 (No Fix Time)" || expressService === "Regular: Next Day" || expressService === "Standard: Next Day"}
                       onChange={() => {
-                        setExpressService("Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)");
+                        setExpressService("Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)");
                         setExpressNotice("");
                       }}
                     />

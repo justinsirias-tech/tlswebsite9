@@ -329,7 +329,7 @@ async function sendConfirmationEmail(booking) {
                       Service Speed / Turnaround
                     </div>
                     <div style="font-size: 13px; color: #334155; font-weight: 600; line-height: 1.4;">
-                      ${details.expressService || 'Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)'}
+                      ${details.expressService || 'Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)'}
                     </div>
                   </td>
                   <td align="right" valign="middle" style="width: 90px; padding-left: 10px;">
@@ -359,7 +359,7 @@ async function sendConfirmationEmail(booking) {
               </div>
               <div style="background: ${details.expressService && details.expressService.toLowerCase().includes('express') ? '#eff6ff' : '#f8fafc'}; border: 1px solid ${details.expressService && details.expressService.toLowerCase().includes('express') ? '#bfdbfe' : '#e2e8f0'}; border-left: 4px solid ${details.expressService && details.expressService.toLowerCase().includes('express') ? '#2563eb' : '#64748b'}; border-radius: 8px; padding: 12px 16px;">
                 <div style="font-size: 13px; color: ${details.expressService && details.expressService.toLowerCase().includes('express') ? '#1e40af' : '#1e293b'}; font-weight: 700; line-height: 1.4;">
-                  ${details.expressService && details.expressService.toLowerCase().includes('express') ? '⚡' : '🕒'} ${details.expressService || 'Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)'}
+                  ${details.expressService && details.expressService.toLowerCase().includes('express') ? '⚡' : '🕒'} ${details.expressService || 'Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)'}
                 </div>
               </div>
             </div>

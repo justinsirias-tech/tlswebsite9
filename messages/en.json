@@ -246,7 +246,7 @@
     "bankTransfer": "Bank Transfer",
     "qrCode": "QR / PromptPay",
     "expressServiceLabel": "Express Service Option",
-    "expressStandardTitle": "Standard: Next Day Deliver Any Time Before 18:00 (No Fixed Time)",
+    "expressStandardTitle": "Standard: Next Day Deliver Any Time Before 19:30 (No Fixed Time)",
     "expressStandardSub": "",
     "express50SameDayTitle": "Express 50: Deliver Same Day Before 19:30",
     "express50SameDaySub": "(+50% Surcharge, if picked up before 12:00)",
