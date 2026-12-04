@@ -14,6 +14,7 @@ export default function BookingClient() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [countryCode, setCountryCode] = useState("+66");
+  const [countryLabel, setCountryLabel] = useState("TH +66");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [thaiMobile, setThaiMobile] = useState("");
   const [isWhatsapp, setIsWhatsapp] = useState(false);
@@ -93,7 +94,25 @@ export default function BookingClient() {
           if (data.member.phone) {
             const matched = data.member.phone.match(/^(\+\d+)\s(.*)$/);
             if (matched) {
+              const sharedCodeDefaults = {
+                "+1": "US +1",
+                "+7": "RU +7",
+                "+39": "IT +39",
+                "+44": "GB +44",
+                "+47": "NO +47",
+                "+61": "AU +61",
+                "+212": "MA +212",
+                "+262": "RE +262",
+                "+358": "FI +358",
+                "+590": "GP +590",
+                "+599": "CW +599",
+              };
               setCountryCode(matched[1]);
+              setCountryLabel(
+                sharedCodeDefaults[matched[1]] ||
+                countryCodes.find(c => c.code === matched[1])?.label ||
+                matched[1]
+              );
               setPhoneNumber(matched[2]);
             } else {
               setPhoneNumber(data.member.phone);
@@ -104,11 +123,19 @@ export default function BookingClient() {
       .catch(() => {});
   }, []);
 
-  const filteredCountries = countryCodes.filter(c => 
-    (c.name && c.name.toLowerCase().includes(countrySearch.toLowerCase())) ||
-    c.label.toLowerCase().includes(countrySearch.toLowerCase()) || 
-    c.code.includes(countrySearch)
-  );
+  const stripDiacritics = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const normalizedSearch = stripDiacritics(countrySearch.trim());
+  const compactSearch = normalizedSearch.replace(/\s+/g, "");
+  const filteredCountries = countryCodes.filter(c => {
+    const normName = c.name ? stripDiacritics(c.name) : "";
+    return (
+      normName.includes(normalizedSearch) ||
+      normName.replace(/\s+/g, "").includes(compactSearch) ||
+      c.label.toLowerCase().includes(normalizedSearch) ||
+      c.code.includes(normalizedSearch) ||
+      c.code.replace("+", "").includes(compactSearch)
+    );
+  });
 
   const autocompleteRef = useRef(null);
   const [buildingName, setBuildingName] = useState("");
@@ -761,7 +788,7 @@ Notes: ${specialInst}`.trim();
                       className={styles.selectTrigger} 
                       onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
                     >
-                      {countryCodes.find(c => c.code === countryCode)?.label || "TH +66"}
+                      {countryLabel}
                       <i className="fa-solid fa-chevron-down" style={{ fontSize: "0.8rem", color: "var(--text-light)" }}></i>
                     </div>
                     
@@ -776,12 +803,13 @@ Notes: ${specialInst}`.trim();
                           autoFocus
                         />
                         <div className={styles.optionsList}>
-                          {filteredCountries.map((country, index) => (
+                          {filteredCountries.map((country) => (
                             <div 
-                              key={index} 
+                              key={country.label} 
                               className={styles.optionItem}
                               onClick={() => {
                                 setCountryCode(country.code);
+                                setCountryLabel(country.label);
                                 setIsCountryDropdownOpen(false);
                                 setCountrySearch("");
                               }}
