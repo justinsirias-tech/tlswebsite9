@@ -38,10 +38,10 @@ export default function Home() {
     "image": "https://www.thatlaundryshop.com/assets/hero_laundry.webp",
     "@id": "https://www.thatlaundryshop.com",
     "url": "https://www.thatlaundryshop.com",
-    "telephone": "+6621234567",
+    "telephone": "+66946916668",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "123 Sukhumvit Road",
+      "streetAddress": "140, One Pacific Place, #16-02, Sukhumvit Road, Khlong Toey",
       "addressLocality": "Bangkok",
       "addressRegion": "BKK",
       "postalCode": "10110",

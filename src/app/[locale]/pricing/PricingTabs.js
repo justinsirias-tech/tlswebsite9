@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import styles from "./page.module.css";
-import Link from "next/link";
+import { Link } from "../../../i18n/routing";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 

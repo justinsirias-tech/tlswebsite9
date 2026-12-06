@@ -95,6 +95,18 @@ export default function PromotionsClient({ locale, initialPromotions = [], initi
     return promo[field] || "";
   };
 
+  // Safely render simple inline **bold** markdown without raw asterisks
+  const renderFormattedText = (text) => {
+    if (!text || typeof text !== "string") return text;
+    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        return <strong key={i} style={{ color: "#1e293b", fontWeight: 700 }}>{part.slice(2, -2)}</strong>;
+      }
+      return part;
+    });
+  };
+
   const getSocialLineUrl = (code) => {
     const msg = encodeURIComponent(`Hello! I would like to use promo code: ${code || 'TLSDEAL'}`);
     return `https://lin.ee/B2monGQ?text=${msg}`;
@@ -235,7 +247,7 @@ export default function PromotionsClient({ locale, initialPromotions = [], initi
 
                 <div className={styles.cardBody}>
                   <h3 className={styles.dealTitle}>{title}</h3>
-                  <p className={styles.dealDesc}>{description}</p>
+                  <p className={styles.dealDesc}>{renderFormattedText(description)}</p>
 
                   {promo.validUntil && (
                     <div className={styles.validityTag}>
@@ -376,7 +388,7 @@ export default function PromotionsClient({ locale, initialPromotions = [], initi
 
                 {/* Description */}
                 <div className={styles.modalDesc}>
-                  {modalDescription}
+                  {renderFormattedText(modalDescription)}
                 </div>
 
                 {/* Promo Code Box */}

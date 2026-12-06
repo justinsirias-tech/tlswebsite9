@@ -366,8 +366,9 @@
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -376,11 +377,14 @@
 }
 
 .modalContent {
-  background: #ffffff;
+  background-color: #ffffff;
+  color: #1e293b;
   border-radius: 20px;
   width: 100%;
   position: relative;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+  isolation: isolate;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
   animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-y: auto;
   overflow-x: hidden;

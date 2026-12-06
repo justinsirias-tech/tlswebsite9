@@ -55,19 +55,23 @@
 }
 
 .expandBtn {
-  background: none;
-  border: none;
+  position: relative;
+  z-index: 2;
+  background: rgba(34, 41, 69, 0.05);
+  border: 1px solid rgba(34, 41, 69, 0.12);
+  border-radius: 10px;
   color: var(--primary);
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  transition: color 0.2s ease;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .expandBtn:hover {
-  color: var(--accent);
+  background: var(--primary);
+  color: white;
 }
 
 .cardImageContainer {

@@ -57,9 +57,7 @@ function parseServiceDetails(serviceStr) {
     notes: "",
     promoCode: "",
     roomNo: "",
-    deliveryRoomNo: "",
-    expressService: "",
-    paymentMethod: ""
+    deliveryRoomNo: ""
   };
   
   if (!serviceStr) return details;
@@ -101,10 +99,6 @@ function parseServiceDetails(serviceStr) {
       details.notes = trimmed.replace("Notes:", "").trim();
     } else if (trimmed.startsWith("Promo Code:")) {
       details.promoCode = trimmed.replace("Promo Code:", "").trim();
-    } else if (trimmed.startsWith("Express Service:")) {
-      details.expressService = trimmed.replace("Express Service:", "").trim();
-    } else if (trimmed.startsWith("Payment Method:")) {
-      details.paymentMethod = trimmed.replace("Payment Method:", "").trim();
     }
   });
 

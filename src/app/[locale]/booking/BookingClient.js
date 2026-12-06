@@ -753,37 +753,34 @@ Notes: ${specialInst}`.trim();
                 </h3>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-                <div className={styles.inputGroup}>
-                  <label>{t("fullName")}</label>
-                  <input 
-                    key={member ? member.id : "guest-name"}
-                    type="text" 
-                    name="customerName" 
-                    defaultValue={member ? member.name : ""}
-                    placeholder={t("fullNamePlaceholder")} 
-                    required 
-                  />
-                </div>
-
-                <div className={styles.inputGroup}>
-                  <label>{t("email")}</label>
-                  <input 
-                    key={member ? member.id : "guest-email"}
-                    type="email" 
-                    name="email" 
-                    defaultValue={member ? member.email : ""}
-                    placeholder={t("emailPlaceholder")} 
-                    required 
-                  />
-                </div>
+              <div className={styles.inputGroup}>
+                <label>{t("fullName")}</label>
+                <input 
+                  key={member ? member.id : "guest-name"}
+                  type="text" 
+                  name="customerName" 
+                  defaultValue={member ? member.name : ""}
+                  placeholder={t("fullNamePlaceholder")} 
+                  required 
+                />
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-                <div className={styles.inputGroup}>
-                  <label>{t("phone")}</label>
-                  <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-                  <div className={styles.customSelect} ref={dropdownRef}>
+              <div className={styles.inputGroup}>
+                <label>{t("email")}</label>
+                <input 
+                  key={member ? member.id : "guest-email"}
+                  type="email" 
+                  name="email" 
+                  defaultValue={member ? member.email : ""}
+                  placeholder={t("emailPlaceholder")} 
+                  required 
+                />
+              </div>
+
+              <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
+                <label>{t("phone")}</label>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "nowrap", width: "100%" }}>
+                  <div className={styles.customSelect} ref={dropdownRef} style={{ flexShrink: 0 }}>
                     <div 
                       className={styles.selectTrigger} 
                       onClick={() => setIsCountryDropdownOpen(!isCountryDropdownOpen)}
@@ -824,41 +821,40 @@ Notes: ${specialInst}`.trim();
                       </div>
                     )}
                   </div>
+                  <input 
+                    type="tel" 
+                    placeholder={t("phonePlaceholder")}
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value.replace(/[^0-9 ]/g, ''))}
+                    required 
+                    style={{ flex: "1 1 0%", minWidth: 0 }}
+                  />
+                  <label className={styles.whatsappCheckbox} title={t("whatsappTooltip")} style={{ display: "flex", alignItems: "center", flexShrink: 0, cursor: "pointer", color: "var(--text-light)", padding: "0.5rem 0.65rem", border: "2px solid rgba(0,0,0,0.08)", borderRadius: "var(--radius)", background: isWhatsapp ? "rgba(37, 211, 102, 0.1)" : "white", transition: "all 0.3s ease" }}>
                     <input 
-                      type="tel" 
-                      placeholder={t("phonePlaceholder")}
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value.replace(/[^0-9 ]/g, ''))}
-                      required 
-                      style={{ flexGrow: 1, minWidth: "120px" }}
+                      type="checkbox" 
+                      checked={isWhatsapp} 
+                      onChange={(e) => setIsWhatsapp(e.target.checked)} 
+                      style={{ width: "auto", marginRight: "6px", cursor: "pointer" }}
                     />
-                    <label className={styles.whatsappCheckbox} title={t("whatsappTooltip")} style={{ display: "flex", alignItems: "center", cursor: "pointer", color: "var(--text-light)", padding: "0.5rem", border: "2px solid rgba(0,0,0,0.08)", borderRadius: "var(--radius)", background: isWhatsapp ? "rgba(37, 211, 102, 0.1)" : "white", transition: "all 0.3s ease" }}>
-                      <input 
-                        type="checkbox" 
-                        checked={isWhatsapp} 
-                        onChange={(e) => setIsWhatsapp(e.target.checked)} 
-                        style={{ width: "auto", marginRight: "6px", cursor: "pointer" }}
-                      />
-                      <i className="fa-brands fa-whatsapp" style={{ color: "#25D366", fontSize: "1.3rem" }}></i>
-                    </label>
-                  </div>
-                  {phoneError && <span style={{ color: "var(--vivid-red)", fontSize: "0.85rem", marginTop: "5px" }}>{phoneError}</span>}
+                    <i className="fa-brands fa-whatsapp" style={{ color: "#25D366", fontSize: "1.3rem" }}></i>
+                  </label>
                 </div>
+                {phoneError && <span style={{ color: "var(--vivid-red)", fontSize: "0.85rem", marginTop: "5px" }}>{phoneError}</span>}
+              </div>
 
-                <div className={styles.inputGroup}>
-                  <label>{t("thaiMobile")}</label>
-                  <div style={{ display: "flex", gap: "10px" }}>
-                    <div style={{ padding: "1rem 1.2rem", background: "rgba(0,0,0,0.02)", border: "2px solid rgba(0,0,0,0.08)", borderRadius: "var(--radius)", color: "var(--text-light)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      🇹🇭
-                    </div>
-                    <input 
-                      type="tel" 
-                      placeholder={t("thaiMobilePlaceholder")}
-                      value={thaiMobile}
-                      onChange={(e) => setThaiMobile(e.target.value.replace(/[^0-9 ]/g, ''))}
-                      style={{ flexGrow: 1 }}
-                    />
+              <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
+                <label>{t("thaiMobile")}</label>
+                <div style={{ display: "flex", gap: "10px", width: "100%" }}>
+                  <div style={{ padding: "1rem 1.2rem", background: "rgba(0,0,0,0.02)", border: "2px solid rgba(0,0,0,0.08)", borderRadius: "var(--radius)", color: "var(--text-light)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    🇹🇭
                   </div>
+                  <input 
+                    type="tel" 
+                    placeholder={t("thaiMobilePlaceholder")}
+                    value={thaiMobile}
+                    onChange={(e) => setThaiMobile(e.target.value.replace(/[^0-9 ]/g, ''))}
+                    style={{ flex: "1 1 0%", minWidth: 0 }}
+                  />
                 </div>
               </div>
 

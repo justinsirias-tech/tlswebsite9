@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import styles from './SEOArticles.module.css';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '../i18n/routing';
 
 const getFirstImage = (html) => {
   if (!html) return "/assets/hero_laundry.webp";

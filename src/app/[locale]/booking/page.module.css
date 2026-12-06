@@ -100,6 +100,10 @@
   gap: 1.5rem;
 }
 
+.formGrid > * {
+  min-width: 0;
+}
+
 .fullWidth {
   grid-column: 1 / -1;
 }
@@ -108,6 +112,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  min-width: 0;
 }
 
 .inputGroup label {
@@ -340,6 +345,21 @@
 
 .optionItem:hover {
   background: rgba(0,0,0,0.05);
+}
+
+@media (max-width: 1200px) and (min-width: 993px) {
+  .bookingContainer {
+    grid-template-columns: 1fr 1.65fr;
+    gap: 2.25rem;
+  }
+  .formWrapper {
+    padding: 2rem;
+  }
+  .inputGroup input,
+  .inputGroup select,
+  .inputGroup textarea {
+    padding: 0.9rem 1rem;
+  }
 }
 
 @media (max-width: 600px) {

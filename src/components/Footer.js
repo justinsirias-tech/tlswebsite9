@@ -98,9 +98,6 @@ export default function Footer() {
             <a href="https://www.instagram.com/thatlaundryshop/" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="Instagram">
               <i className="fa-brands fa-instagram"></i>
             </a>
-            <a href="#" className="footer-social-btn" aria-label="Twitter">
-              <i className="fa-brands fa-twitter"></i>
-            </a>
           </div>
         </div>
 
